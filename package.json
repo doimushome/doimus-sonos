@@ -1,0 +1,20 @@
+{
+  "name": "doimus-sonos",
+  "version": "0.1.0",
+  "description": "Doimus plugin for Sonos multi-room speakers via local UPnP",
+  "license": "MIT",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "dependencies": {
+    "sonos": "1.15.0-alpha.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-sonos.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-sonos/issues",
+  "homepage": "https://github.com/doimushome/doimus-sonos#readme"
+}

@@ -1,0 +1,15 @@
+doimus-sonos
+Copyright 2024-2026 Matteo Crippa
+
+This product includes software originally developed by third parties.
+
+------------------------------------------------------------------------------
+
+homebridge-sonos
+https://github.com/nfarina/homebridge-sonos
+Licence: ISC
+Source:  index.js
+
+Modified for Doimus:
+The HomeKit accessory layer was replaced by the Doimus native plugin API. SSDP discovery and the speaker resolution were adapted to the Doimus plugin lifecycle. The upstream declares ISC in package.json and ships no LICENSE file.
+

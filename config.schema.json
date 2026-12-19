@@ -1,0 +1,25 @@
+{
+  "schema": {
+    "speakerIps": {
+      "type": "string",
+      "title": "Speaker IPs (comma-separated)",
+      "placeholder": "192.168.1.50, 192.168.1.51",
+      "description": "Leave empty to find your speakers automatically.",
+      "discover": {
+        "action": "discover",
+        "params": {},
+        "valueKey": "ip",
+        "labelKey": "name",
+        "hint": "Tap Scan to find Sonos speakers on your network"
+      }
+    },
+    "pollInterval": {
+      "type": "integer",
+      "title": "Poll Interval (seconds)",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 600,
+      "advanced": true
+    }
+  }
+}

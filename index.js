@@ -57,14 +57,6 @@ async function discoverResolvedSpeakers() {
   return resolveSpeakers(devices);
 }
 
-async function discoverCandidates() {
-  const resolved = await discoverResolvedSpeakers();
-  return resolved.map(({ ip, info }) => ({
-    name: speakerLabel(ip, info),
-    ip,
-  }));
-}
-
 // Test action: connect with the config the plugin currently holds.
 async function testConfig() {
   const config = savedApi.getConfig() || {};
@@ -118,7 +110,10 @@ module.exports = {
     log = (level, msg) => api.log(level, `[Sonos] ${msg}`);
 
     api.onAction(async (action) => {
-      if (action === "discover") return { candidates: await discoverCandidates() };
+      if (action === "discover") {
+        const resolved = await discoverResolvedSpeakers();
+        return { candidates: resolved.map(({ ip, info }) => ({ name: speakerLabel(ip, info), ip })) };
+      }
       if (action === "testConfig") return testConfig();
       throw new Error(`unknown action: ${action}`);
     });
@@ -152,7 +147,7 @@ module.exports = {
       if (!info) continue;
 
       const deviceId = `sonos-${ip.replace(/\./g, "-")}`;
-      const name = info.friendlyName || `Sonos ${ip}`;
+      const name = speakerLabel(ip, info);
 
       api.registerDevice({
         id: deviceId,

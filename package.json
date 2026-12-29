@@ -1,6 +1,6 @@
 {
   "name": "doimus-sonos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Doimus plugin for Sonos multi-room speakers via local UPnP",
   "license": "MIT",
   "main": "index.js",
